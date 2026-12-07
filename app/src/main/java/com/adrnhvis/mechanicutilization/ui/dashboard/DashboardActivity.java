@@ -25,8 +25,8 @@ import com.adrnhvis.mechanicutilization.ui.login.LoginActivity;
 import com.adrnhvis.mechanicutilization.util.Formatter;
 import com.adrnhvis.mechanicutilization.util.Result;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 import java.util.Map;
 
@@ -66,12 +66,12 @@ public class DashboardActivity extends AppCompatActivity {
         siapkanSpinner();
 
         viewModel.getHasil().observe(this, this::tampilkan);
-        LocalDate hariIni = LocalDate.now();
-        viewModel.mulaiDenganPeriode(hariIni.getYear(), hariIni.getMonthValue());
+        Calendar hariIni = Calendar.getInstance();
+        viewModel.mulaiDenganPeriode(hariIni.get(Calendar.YEAR), hariIni.get(Calendar.MONTH) + 1);
     }
 
     private void siapkanSpinner() {
-        int tahunSekarang = LocalDate.now().getYear();
+        int tahunSekarang = Calendar.getInstance().get(Calendar.YEAR);
         List<String> tahun = new ArrayList<>();
         for (int y = tahunSekarang; y >= tahunSekarang - 4; y--) {
             tahun.add(String.valueOf(y));
