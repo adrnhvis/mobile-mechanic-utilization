@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Urutan sama dengan KODE di AnomalyActivity; indeks 0 = semua kode. -->
+    <string-array name="anomaly_code_labels">
+        <item>Semua kode</item>
+        <item>Header Tidak Ditemukan</item>
+        <item>Shift Tidak Dikenal</item>
+        <item>Mekanik Tidak Dikenal</item>
+        <item>Start/Finish Tidak Lengkap</item>
+        <item>Durasi Negatif</item>
+        <item>Jam Tanpa MO</item>
+        <item>Melebihi Jam Shift</item>
+    </string-array>
+</resources>

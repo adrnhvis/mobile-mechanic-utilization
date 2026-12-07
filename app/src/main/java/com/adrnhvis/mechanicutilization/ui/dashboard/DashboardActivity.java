@@ -256,6 +256,10 @@ public class DashboardActivity extends AppCompatActivity {
             startActivity(new Intent(this, com.adrnhvis.mechanicutilization.ui.runs.RunListActivity.class));
             return true;
         }
+        if (item.getItemId() == R.id.action_anomaly) {
+            startActivity(new Intent(this, com.adrnhvis.mechanicutilization.ui.anomaly.AnomalyActivity.class));
+            return true;
+        }
         if (item.getItemId() == R.id.action_logout) {
             new AuthRepository(App.tokens(), ApiClient.service()).logout(this::kembaliKeLogin);
             return true;

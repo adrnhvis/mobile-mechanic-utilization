@@ -47,4 +47,12 @@
     <string name="section_k_scores">Skor per k</string>
     <string name="section_profiles">Profil cluster</string>
     <string name="section_recommendation">Rekomendasi kapasitas</string>
+    <string name="anomaly_title">Anomali Data</string>
+    <string name="anomaly_filter_all">Semua</string>
+    <string name="anomaly_filter_error">Error</string>
+    <string name="anomaly_filter_warning">Peringatan</string>
+    <string name="anomaly_filter_code">Kode</string>
+    <string name="anomaly_filter_all_codes">Semua kode</string>
+    <string name="anomaly_empty">Tidak ada anomali. Data bersih.</string>
+    <string name="anomaly_empty_filtered">Tidak ada anomali untuk filter ini.</string>
 </resources>
