@@ -14,4 +14,24 @@
     <string name="login_session_expired">Sesi berakhir. Silakan masuk lagi.</string>
     <string name="error_generic">Terjadi kesalahan dari server (%1$d).</string>
     <string name="dashboard_title">Dashboard</string>
+
+    <string name="dashboard_year">Tahun</string>
+    <string name="dashboard_month">Bulan</string>
+    <string name="dashboard_all_months">Semua bulan</string>
+    <string name="kpi_utilization">Utilisasi</string>
+    <string name="kpi_efficiency">Efisiensi</string>
+    <string name="kpi_idle">Jam idle</string>
+    <string name="kpi_value">Nilai tercatat</string>
+    <string name="section_mo">Status MO</string>
+    <string name="section_shift">Per shift</string>
+    <string name="section_mechanic">Per mekanik</string>
+    <string name="shift_morning">Pagi</string>
+    <string name="shift_evening">Sore</string>
+    <string name="shift_overnight">Malam</string>
+    <string name="state_loading">Memuat data…</string>
+    <string name="state_empty">Tidak ada data untuk periode ini.</string>
+    <string name="state_retry">Coba lagi</string>
+    <string name="anomaly_banner">%1$d anomali pada periode ini</string>
+    <string name="anomaly_none">Tidak ada anomali pada periode ini.</string>
+    <string name="menu_logout">Keluar</string>
 </resources>
