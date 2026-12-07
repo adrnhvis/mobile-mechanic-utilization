@@ -34,4 +34,17 @@
     <string name="anomaly_banner">%1$d anomali pada periode ini</string>
     <string name="anomaly_none">Tidak ada anomali pada periode ini.</string>
     <string name="menu_logout">Keluar</string>
+    <string name="menu_runs">Riwayat Run</string>
+    <string name="menu_anomaly">Anomali</string>
+
+    <string name="runs_title">Riwayat Run</string>
+    <string name="runs_empty">Belum ada run K-Means.</string>
+    <string name="run_detail_title">Detail Run</string>
+    <string name="run_weak_banner">Hasil ini lemah: silhouette rendah atau data kurang. Gunakan dengan hati-hati.</string>
+    <string name="run_pending_message">Run masih diproses. Muat ulang beberapa saat lagi.</string>
+    <string name="run_failed_message">Run gagal: %1$s</string>
+    <string name="run_failed_default">Run gagal tanpa keterangan.</string>
+    <string name="section_k_scores">Skor per k</string>
+    <string name="section_profiles">Profil cluster</string>
+    <string name="section_recommendation">Rekomendasi kapasitas</string>
 </resources>

@@ -115,4 +115,42 @@ public class ModelDeserializationTest {
         assertEquals("success", d.recommendations().get(0).gapColor());
         assertTrue(d.disclaimer().startsWith("Estimasi"));
     }
+
+    @Test
+    public void detail_run_gagal_membawa_error_tanpa_profil() {
+        String json = "{\"data\":{"
+                + "\"run\":{\"id\":4,\"status\":{\"value\":\"failed\",\"label\":\"Gagal\"},"
+                + "\"unit\":{\"value\":\"daily\",\"label\":\"Harian\"},\"date_from\":\"2026-09-01\","
+                + "\"date_to\":\"2026-11-30\",\"n_points\":null,\"selected_k\":null,\"silhouette\":null,"
+                + "\"quality_flag\":null,\"error\":{\"code\":\"NOT_ENOUGH_DATA\",\"message\":\"Data kurang\"}},"
+                + "\"k_scores\":[],\"profiles\":[],\"recommendations\":[],"
+                + "\"disclaimer\":\"Estimasi deskriptif dari pola historis.\"}}";
+
+        Type tipe = new TypeToken<Wrapped<RunDetail>>() {}.getType();
+        RunDetail d = ((Wrapped<RunDetail>) gson.fromJson(json, tipe)).data();
+
+        assertEquals("failed", d.run().status().value());
+        assertEquals("Data kurang", d.run().error().message());
+        assertNull(d.run().selectedK());
+        assertTrue(d.profiles().isEmpty());
+    }
+
+    @Test
+    public void detail_run_antri_tanpa_error_dan_tanpa_angka() {
+        String json = "{\"data\":{"
+                + "\"run\":{\"id\":3,\"status\":{\"value\":\"queued\",\"label\":\"Antre\"},"
+                + "\"unit\":{\"value\":\"daily\",\"label\":\"Harian\"},\"date_from\":\"2026-09-01\","
+                + "\"date_to\":\"2026-11-30\",\"n_points\":null,\"selected_k\":null,\"silhouette\":null,"
+                + "\"quality_flag\":null,\"error\":null},"
+                + "\"k_scores\":null,\"profiles\":null,\"recommendations\":null,"
+                + "\"disclaimer\":\"Estimasi deskriptif dari pola historis.\"}}";
+
+        Type tipe = new TypeToken<Wrapped<RunDetail>>() {}.getType();
+        RunDetail d = ((Wrapped<RunDetail>) gson.fromJson(json, tipe)).data();
+
+        assertEquals("queued", d.run().status().value());
+        assertNull(d.run().error());
+        assertNull(d.kScores());
+        assertNull(d.recommendations());
+    }
 }
