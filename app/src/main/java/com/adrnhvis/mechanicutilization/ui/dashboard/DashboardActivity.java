@@ -252,6 +252,10 @@ public class DashboardActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.action_runs) {
+            startActivity(new Intent(this, com.adrnhvis.mechanicutilization.ui.runs.RunListActivity.class));
+            return true;
+        }
         if (item.getItemId() == R.id.action_logout) {
             new AuthRepository(App.tokens(), ApiClient.service()).logout(this::kembaliKeLogin);
             return true;
