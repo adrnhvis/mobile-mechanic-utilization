@@ -1,3 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Mechanic Utilization</string>
+
+    <string name="login_title">Mechanic Utilization</string>
+    <string name="login_subtitle">PT Indo Truck Utama</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Kata sandi</string>
+    <string name="login_button">Masuk</string>
+    <string name="login_error_credentials">Email atau kata sandi salah.</string>
+    <string name="login_error_rate_limit">Terlalu banyak percobaan. Coba lagi dalam 1 menit.</string>
+    <string name="login_error_network">Tidak dapat terhubung ke server.</string>
+    <string name="login_error_empty">Email dan kata sandi wajib diisi.</string>
+    <string name="login_session_expired">Sesi berakhir. Silakan masuk lagi.</string>
+    <string name="error_generic">Terjadi kesalahan dari server (%1$d).</string>
+    <string name="dashboard_title">Dashboard</string>
 </resources>

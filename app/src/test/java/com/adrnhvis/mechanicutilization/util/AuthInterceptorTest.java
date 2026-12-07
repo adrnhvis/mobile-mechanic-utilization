@@ -7,8 +7,6 @@ import static org.junit.Assert.assertTrue;
 
 import com.adrnhvis.mechanicutilization.network.AuthInterceptor;
 
-import android.content.SharedPreferences;
-
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.mockwebserver.MockResponse;
@@ -36,7 +34,7 @@ public class AuthInterceptorTest {
     public void mulai() throws IOException {
         server = new MockWebServer();
         server.start();
-        tokens = new TokenManager(new FakePrefs());
+        tokens = TokenManager.untukTes(new MemoryPrefs());
         tokens.save("1|rahasia", "2026-12-12T10:00:00+07:00");
     }
 
@@ -94,43 +92,5 @@ public class AuthInterceptorTest {
 
         assertTrue(tokens.hasToken());
         assertEquals(0, unauthorizedCalls.get());
-    }
-
-    /** SharedPreferences minimal untuk tes JVM. */
-    private static final class FakePrefs implements SharedPreferences {
-        private final java.util.Map<String, Object> isi = new java.util.HashMap<>();
-
-        @Override public java.util.Map<String, ?> getAll() { return isi; }
-        @Override public String getString(String key, String def) {
-            Object v = isi.get(key);
-            return v == null ? def : (String) v;
-        }
-        @Override public java.util.Set<String> getStringSet(String key, java.util.Set<String> def) { return def; }
-        @Override public int getInt(String key, int def) { return def; }
-        @Override public long getLong(String key, long def) { return def; }
-        @Override public float getFloat(String key, float def) { return def; }
-        @Override public boolean getBoolean(String key, boolean def) { return def; }
-        @Override public boolean contains(String key) { return isi.containsKey(key); }
-        @Override public Editor edit() { return new Editor() {
-            private final java.util.Map<String, Object> tulis = new java.util.HashMap<>();
-            private boolean hapus;
-            @Override public Editor putString(String k, String v) { tulis.put(k, v); return this; }
-            @Override public Editor putStringSet(String k, java.util.Set<String> v) { return this; }
-            @Override public Editor putInt(String k, int v) { return this; }
-            @Override public Editor putLong(String k, long v) { return this; }
-            @Override public Editor putFloat(String k, float v) { return this; }
-            @Override public Editor putBoolean(String k, boolean v) { return this; }
-            @Override public Editor remove(String k) { tulis.put(k, null); return this; }
-            @Override public Editor clear() { hapus = true; return this; }
-            @Override public boolean commit() { apply(); return true; }
-            @Override public void apply() {
-                if (hapus) { isi.clear(); }
-                for (java.util.Map.Entry<String, Object> e : tulis.entrySet()) {
-                    if (e.getValue() == null) { isi.remove(e.getKey()); } else { isi.put(e.getKey(), e.getValue()); }
-                }
-            }
-        }; }
-        @Override public void registerOnSharedPreferenceChangeListener(OnSharedPreferenceChangeListener l) {}
-        @Override public void unregisterOnSharedPreferenceChangeListener(OnSharedPreferenceChangeListener l) {}
     }
 }

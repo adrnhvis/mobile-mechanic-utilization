@@ -32,8 +32,16 @@ public final class TokenManager {
                 EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM);
     }
 
-    /** Konstruktor untuk tes: menerima SharedPreferences apa pun. */
-    TokenManager(SharedPreferences prefs) {
+    /**
+     * Konstruktor untuk tes JVM (tanpa Context). Tidak dipakai aplikasi.
+     *
+     * @hide
+     */
+    public static TokenManager untukTes(SharedPreferences prefs) {
+        return new TokenManager(prefs);
+    }
+
+    private TokenManager(SharedPreferences prefs) {
         this.prefs = prefs;
     }
 
