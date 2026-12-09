@@ -69,7 +69,6 @@ public class AnomalyActivity extends AppCompatActivity {
                 android.R.layout.simple_list_item_1, labelKode));
         binding.dropdownCode.setOnItemClickListener((parent, view, position, id) ->
                 viewModel.ubahKode(KODE[position]));
-        binding.dropdownCode.setText(labelKode[0], false);
 
         binding.chipGroupSeverity.setOnCheckedStateChangeListener((group, ids) -> {
             if (ids.isEmpty()) {
@@ -81,11 +80,35 @@ public class AnomalyActivity extends AppCompatActivity {
             viewModel.ubahSeverity(severity);
         });
 
+        // Rotasi membuat ulang Activity; tampilan filter harus mengikuti ViewModel (AC-M-12).
+        terapkanFilterDariViewModel();
+
         binding.swipeRefresh.setOnRefreshListener(viewModel::segarkan);
         binding.state.stateRetry.setOnClickListener(v -> viewModel.segarkan());
 
         viewModel.getDaftar().observe(this, this::tampilkan);
         viewModel.mulai();
+    }
+
+    /** Menyamakan chip severity dan dropdown kode dengan filter yang dipegang ViewModel. */
+    private void terapkanFilterDariViewModel() {
+        String[] labelKode = getResources().getStringArray(R.array.anomaly_code_labels);
+        int indeks = 0;
+        for (int i = 1; i < KODE.length; i++) {
+            if (KODE[i].equals(viewModel.getCode())) {
+                indeks = i;
+                break;
+            }
+        }
+        binding.dropdownCode.setText(labelKode[indeks], false);
+
+        int chip = R.id.chip_all;
+        if ("error".equals(viewModel.getSeverity())) {
+            chip = R.id.chip_error;
+        } else if ("warning".equals(viewModel.getSeverity())) {
+            chip = R.id.chip_warning;
+        }
+        binding.chipGroupSeverity.check(chip);
     }
 
     private void tampilkan(Result<List<AnomalyItem>> hasil) {
@@ -123,6 +146,7 @@ public class AnomalyActivity extends AppCompatActivity {
 
     /** @param tombolCoba true untuk error jaringan atau server; false untuk kosong. */
     private void tampilStatus(boolean memuat, String pesan, boolean tombolCoba) {
+        binding.state.stateIcon.setVisibility(!memuat && pesan != null && !tombolCoba ? View.VISIBLE : View.GONE);
         binding.state.stateProgress.setVisibility(memuat ? View.VISIBLE : View.GONE);
         binding.state.stateMessage.setVisibility(memuat || pesan != null ? View.VISIBLE : View.GONE);
         binding.state.stateRetry.setVisibility(tombolCoba && pesan != null ? View.VISIBLE : View.GONE);
