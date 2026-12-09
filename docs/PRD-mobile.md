@@ -523,7 +523,6 @@ dependencies {
 
 ```kotlin
 implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
-implementation("androidx.security:security-crypto:1.1.0")
 implementation("androidx.recyclerview:recyclerview:1.4.0")
 implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.2.0")
 testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
@@ -532,7 +531,7 @@ testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
 | Tambahan | Alasan |
 |---|---|
 | `logging-interceptor` | Melihat request/response di Logcat saat debug. OkHttp sudah ikut Retrofit, tetapi interceptor log tidak. |
-| `security-crypto` | `TokenManager` menyimpan token 7 hari di `EncryptedSharedPreferences`. `SharedPreferences` biasa menyimpannya sebagai teks polos. Versi 1.1.0 stabil (bukan alpha06) dipakai sejak M5.1: `minCompileSdk` 34 dan `minAGP` 8.1.1, sesuai proyek. |
+| `security-crypto` | **Tidak lagi dipakai sejak M5.7.** `TokenManager` mengenkripsi token dengan AES-GCM dan kunci di Android Keystore (`auth_secure_v2`), menggantikan `EncryptedSharedPreferences` yang deprecated di security-crypto 1.1.0. Berkas lama `auth_secure` dihapus; pengguna masuk ulang satu kali setelah pembaruan. |
 | `recyclerview` | Dipakai di 4 daftar. Sudah ikut lewat `material`, ditulis eksplisit agar versinya terkunci. |
 | `swiperefreshlayout` | Tarik untuk muat ulang di Dashboard. |
 | `mockwebserver` | Menguji `ApiService` + Gson + 401 tanpa server Laravel menyala. |
