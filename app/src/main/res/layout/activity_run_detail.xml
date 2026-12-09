@@ -80,11 +80,11 @@
                 android:text="@string/section_profiles"
                 android:textAppearance="?attr/textAppearanceTitleMedium" />
 
-            <LinearLayout
-                android:id="@+id/container_profiles"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_profiles"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical" />
+                android:nestedScrollingEnabled="false" />
 
             <TextView
                 android:id="@+id/tv_recommend_title"
@@ -94,11 +94,11 @@
                 android:text="@string/section_recommendation"
                 android:textAppearance="?attr/textAppearanceTitleMedium" />
 
-            <LinearLayout
-                android:id="@+id/container_recommend"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_recommendations"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical" />
+                android:nestedScrollingEnabled="false" />
         </LinearLayout>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

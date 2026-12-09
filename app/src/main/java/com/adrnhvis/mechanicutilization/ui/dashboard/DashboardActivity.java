@@ -62,6 +62,9 @@ public class DashboardActivity extends AppCompatActivity {
 
         binding.swipeRefresh.setOnRefreshListener(viewModel::muatUlang);
         binding.state.stateRetry.setOnClickListener(v -> viewModel.muatUlang());
+        // Banner anomali membuka daftar anomali (PRD §4.2).
+        binding.tvAnomaly.setOnClickListener(v ->
+                startActivity(new Intent(this, com.adrnhvis.mechanicutilization.ui.anomaly.AnomalyActivity.class)));
 
         siapkanSpinner();
 
@@ -208,7 +211,7 @@ public class DashboardActivity extends AppCompatActivity {
         binding.kpiUtilization.setText(Formatter.basisPointKePersen(d.utilizationBp()));
         binding.kpiEfficiency.setText(Formatter.basisPointKePersen(d.efficiencyBp()));
         binding.kpiIdle.setText(Formatter.menitKeJam(d.idleMinutes()));
-        binding.kpiValue.setText(Formatter.rupiah(d.valueRecordedRupiah()));
+        binding.kpiValue.setText(Formatter.rupiahRingkas(d.valueRecordedRupiah()));
 
         binding.tvMoDetail.setText(buatRingkasanMo(d));
         binding.tvShift.setText(buatTabelShift(d.perShift()));

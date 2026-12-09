@@ -28,6 +28,27 @@ public class FormatterTest {
     }
 
     @Test
+    public void rupiah_ringkas_memakai_juta() {
+        assertEquals("Rp 198 jt", Formatter.rupiahRingkas(198000000L));
+        assertEquals("Rp 66,5 jt", Formatter.rupiahRingkas(66_500_000L));
+        assertEquals("Rp 750.000", Formatter.rupiahRingkas(750_000L));
+    }
+
+    @Test
+    public void tanggal_memakai_locale_indonesia() {
+        assertEquals("7 Nov 2026", Formatter.tanggal("2026-11-07"));
+        assertEquals("1 Sep 2026", Formatter.tanggal("2026-09-01T00:00:00+07:00"));
+        assertEquals("teks bebas", Formatter.tanggal("teks bebas"));
+    }
+
+    @Test
+    public void jam_dan_angka_ringkas() {
+        assertEquals("19,2 jam", Formatter.jam(19.2));
+        assertEquals("1820", Formatter.angkaRingkas(1820.0));
+        assertEquals("12,5", Formatter.angkaRingkas(12.5));
+    }
+
+    @Test
     public void silhouette_tiga_desimal_koma() {
         assertEquals("0,383", Formatter.silhouette(0.3833));
     }
@@ -37,6 +58,8 @@ public class FormatterTest {
         assertEquals(Formatter.DASH, Formatter.menitKeJam(null));
         assertEquals(Formatter.DASH, Formatter.basisPointKePersen(null));
         assertEquals(Formatter.DASH, Formatter.rupiah(null));
+        assertEquals(Formatter.DASH, Formatter.rupiahRingkas(null));
+        assertEquals(Formatter.DASH, Formatter.tanggal(null));
         assertEquals(Formatter.DASH, Formatter.silhouette(null));
     }
 }

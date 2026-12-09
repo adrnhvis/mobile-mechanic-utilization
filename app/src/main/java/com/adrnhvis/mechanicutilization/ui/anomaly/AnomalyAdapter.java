@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.adrnhvis.mechanicutilization.R;
 import com.adrnhvis.mechanicutilization.model.response.AnomalyItem;
 import com.adrnhvis.mechanicutilization.model.response.EnumValue;
+import com.adrnhvis.mechanicutilization.util.Formatter;
 import com.google.android.material.chip.Chip;
 
 /** Baris anomali (PRD §4.5): label kode dan severity dari API, lokasi, tanggal, dan pesan. */
@@ -70,7 +71,7 @@ public class AnomalyAdapter extends ListAdapter<AnomalyItem, AnomalyAdapter.Hold
                 lokasi.append(" · baris ").append(a.excelRow());
             }
             if (a.workDate() != null) {
-                lokasi.append(" · ").append(a.workDate());
+                lokasi.append(" · ").append(Formatter.tanggal(a.workDate()));
             }
             meta.setText(lokasi.toString());
             message.setText(a.message() == null ? "" : a.message());
