@@ -5,6 +5,7 @@ import static org.junit.Assert.assertTrue;
 
 import com.adrnhvis.mechanicutilization.model.response.Paged;
 import com.adrnhvis.mechanicutilization.model.response.RunDetail;
+import com.adrnhvis.mechanicutilization.model.response.RunResultItem;
 import com.adrnhvis.mechanicutilization.model.response.RunSummary;
 import com.adrnhvis.mechanicutilization.network.ApiService;
 import com.adrnhvis.mechanicutilization.util.Result;
@@ -36,13 +37,14 @@ public class RunRepositoryTest {
             + "\"links\":{},\"meta\":{\"current_page\":1,\"last_page\":2,\"total\":21}}";
 
     private MockWebServer server;
+    private ApiService api;
     private RunRepository repo;
 
     @Before
     public void mulai() throws IOException {
         server = new MockWebServer();
         server.start();
-        ApiService api = new Retrofit.Builder()
+        api = new Retrofit.Builder()
                 .baseUrl(server.url("/"))
                 .addConverterFactory(GsonConverterFactory.create())
                 .build()
@@ -114,5 +116,22 @@ public class RunRepositoryTest {
         Result<RunDetail> hasil = antrean.poll(5, TimeUnit.SECONDS);
         assertTrue(hasil instanceof Result.Error);
         assertEquals(404, ((Result.Error<RunDetail>) hasil).getHttpCode());
+    }
+
+    @Test
+    public void hasil_run_meminta_endpoint_results_dengan_halaman() throws Exception {
+        server.enqueue(new MockResponse().setBody("{\"data\":[{\"id\":59,"
+                + "\"period_key\":\"2026-09-01\",\"period_start\":\"2026-09-01\","
+                + "\"period_end\":\"2026-09-01\",\"label\":{\"value\":\"puncak\",\"label\":\"Puncak\"},"
+                + "\"feature_values\":[10,5250],\"silhouette_sample\":0.1389,"
+                + "\"distance_to_centroid\":2.4482,\"is_censored\":false,\"is_outlier\":false}],"
+                + "\"links\":{},\"meta\":{\"current_page\":2,\"last_page\":2,\"total\":85}}"));
+
+        retrofit2.Response<Paged<RunResultItem>> respons = api.runResults(6, 2).execute();
+
+        assertTrue(respons.isSuccessful());
+        assertEquals("puncak", respons.body().data().get(0).label().value());
+        RecordedRequest req = server.takeRequest(5, TimeUnit.SECONDS);
+        assertEquals("/api/v1/clustering-runs/6/results?page=2", req.getPath());
     }
 }
