@@ -98,6 +98,7 @@ public class RunListActivity extends AppCompatActivity {
 
     /** @param tombolCoba true untuk error jaringan atau server; false untuk kosong. */
     private void tampilStatus(boolean memuat, String pesan, boolean tombolCoba) {
+        binding.state.stateIcon.setVisibility(!memuat && pesan != null && !tombolCoba ? View.VISIBLE : View.GONE);
         binding.state.stateProgress.setVisibility(memuat ? View.VISIBLE : View.GONE);
         binding.state.stateMessage.setVisibility(memuat || pesan != null ? View.VISIBLE : View.GONE);
         binding.state.stateRetry.setVisibility(tombolCoba && pesan != null ? View.VISIBLE : View.GONE);

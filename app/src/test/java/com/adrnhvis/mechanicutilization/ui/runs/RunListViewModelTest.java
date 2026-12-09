@@ -126,6 +126,19 @@ public class RunListViewModelTest {
     }
 
     @Test
+    public void rotasi_tidak_memanggil_server_ulang() throws Exception {
+        server.enqueue(new MockResponse().setBody(halaman(1, 1, 7)));
+
+        viewModel.mulai();
+        tungguDaftar(1);
+
+        // Activity dibuat ulang (rotasi) memanggil mulai() pada ViewModel yang sama (AC-M-12).
+        viewModel.mulai();
+
+        assertEquals(1, server.getRequestCount());
+    }
+
+    @Test
     public void segarkan_mengosongkan_daftar_lalu_memuat_halaman_pertama() throws Exception {
         server.enqueue(new MockResponse().setBody(halaman(1, 2, 7, 6)));
         server.enqueue(new MockResponse().setBody(halaman(2, 2, 5, 4)));

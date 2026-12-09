@@ -138,18 +138,46 @@ public class DashboardActivity extends AppCompatActivity {
             return;
         }
 
-        tampilStatus(false, null);
+        DashboardMetrics data = ((Result.Success<DashboardMetrics>) hasil).getData();
         isiPeriode();
-        isiData(((Result.Success<DashboardMetrics>) hasil).getData());
+        isiLabelPeriode(data);
+
+        // Periode tanpa data tetap harus punya state kosong (PRD §4, AC-M-11).
+        if (tidakAdaData(data)) {
+            binding.content.setVisibility(View.GONE);
+            tampilkanKosong(getString(R.string.state_empty));
+            return;
+        }
+
+        tampilStatus(false, null);
+        isiData(data);
         binding.content.setVisibility(View.VISIBLE);
     }
 
     /** Menampilkan pesan loading, error, atau menyembunyikannya. */
     private void tampilStatus(boolean memuat, @Nullable String pesanError) {
+        binding.state.stateIcon.setVisibility(View.GONE);
         binding.state.stateProgress.setVisibility(memuat ? View.VISIBLE : View.GONE);
         binding.state.stateMessage.setVisibility(memuat || pesanError != null ? View.VISIBLE : View.GONE);
         binding.state.stateRetry.setVisibility(pesanError != null ? View.VISIBLE : View.GONE);
         binding.state.stateMessage.setText(memuat ? getString(R.string.state_loading) : pesanError);
+    }
+
+    /** State kosong: ikon + teks, tanpa tombol Coba lagi (PRD §4). */
+    private void tampilkanKosong(String pesan) {
+        binding.state.stateIcon.setVisibility(View.VISIBLE);
+        binding.state.stateProgress.setVisibility(View.GONE);
+        binding.state.stateMessage.setVisibility(View.VISIBLE);
+        binding.state.stateMessage.setText(pesan);
+        binding.state.stateRetry.setVisibility(View.GONE);
+    }
+
+    /** True bila server tidak mengirim angka maupun mekanik untuk periode ini. */
+    private static boolean tidakAdaData(DashboardMetrics d) {
+        boolean adaAngka = d.billedMinutes() != null || d.recordedMinutes() != null
+                || d.utilizationBp() != null || d.moDone() != null || d.moPending() != null;
+        boolean adaMekanik = d.perMechanic() != null && !d.perMechanic().isEmpty();
+        return !adaAngka && !adaMekanik;
     }
 
     private String pesanError(int kode) {
@@ -167,13 +195,16 @@ public class DashboardActivity extends AppCompatActivity {
         menyiapkanSpinner = false;
     }
 
-    private void isiData(DashboardMetrics d) {
+    /** Label periode tampil juga saat state kosong, di luar isi layar. */
+    private void isiLabelPeriode(DashboardMetrics d) {
         if (d.period() == null) {
             binding.tvPeriod.setText(Formatter.DASH);
         } else {
             binding.tvPeriod.setText(d.period().label() + " · " + d.period().days() + " hari");
         }
+    }
 
+    private void isiData(DashboardMetrics d) {
         binding.kpiUtilization.setText(Formatter.basisPointKePersen(d.utilizationBp()));
         binding.kpiEfficiency.setText(Formatter.basisPointKePersen(d.efficiencyBp()));
         binding.kpiIdle.setText(Formatter.menitKeJam(d.idleMinutes()));

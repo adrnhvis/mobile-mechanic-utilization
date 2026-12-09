@@ -73,14 +73,20 @@ public class AnomalyViewModel extends ViewModel {
         muatHalaman(1, true);
     }
 
-    /** Ubah filter severity (null = semua). */
+    /** Ubah filter severity (null = semua). Nilai sama tidak memuat ulang (AC-M-12). */
     public synchronized void ubahSeverity(String nilai) {
+        if (java.util.Objects.equals(severity, nilai)) {
+            return;
+        }
         severity = nilai;
         mulaiUlang();
     }
 
-    /** Ubah filter kode (null = semua). */
+    /** Ubah filter kode (null = semua). Nilai sama tidak memuat ulang (AC-M-12). */
     public synchronized void ubahKode(String nilai) {
+        if (java.util.Objects.equals(code, nilai)) {
+            return;
+        }
         code = nilai;
         mulaiUlang();
     }
