@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.adrnhvis.mechanicutilization.model.response.Paged;
 import com.adrnhvis.mechanicutilization.model.response.RunDetail;
+import com.adrnhvis.mechanicutilization.model.response.RunResultItem;
 import com.adrnhvis.mechanicutilization.model.response.RunSummary;
 import com.adrnhvis.mechanicutilization.model.response.Wrapped;
 import com.adrnhvis.mechanicutilization.network.ApiService;
@@ -23,6 +24,10 @@ public class RunRepository {
 
     public interface OnDetailResult {
         void onResult(Result<RunDetail> result);
+    }
+
+    public interface OnResultsResult {
+        void onResult(Result<Paged<RunResultItem>> result);
     }
 
     private final ApiService api;
@@ -64,6 +69,27 @@ public class RunRepository {
 
             @Override
             public void onFailure(Call<Wrapped<RunDetail>> call, Throwable t) {
+                onResult.onResult(new Result.Error<>(0, null));
+            }
+        });
+    }
+
+    /** Satu halaman titik hasil run untuk grafik sebaran (PRD §10). */
+    public void hasil(int runId, int halaman, @NonNull OnResultsResult onResult) {
+        api.runResults(runId, halaman).enqueue(new retrofit2.Callback<Paged<RunResultItem>>() {
+            @Override
+            public void onResponse(Call<Paged<RunResultItem>> call,
+                                   Response<Paged<RunResultItem>> response) {
+                Paged<RunResultItem> body = response.body();
+                if (response.isSuccessful() && body != null && body.data() != null) {
+                    onResult.onResult(new Result.Success<>(body));
+                } else {
+                    onResult.onResult(new Result.Error<>(response.code(), null));
+                }
+            }
+
+            @Override
+            public void onFailure(Call<Paged<RunResultItem>> call, Throwable t) {
                 onResult.onResult(new Result.Error<>(0, null));
             }
         });
