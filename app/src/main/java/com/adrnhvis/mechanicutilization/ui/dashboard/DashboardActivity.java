@@ -23,6 +23,7 @@ import com.adrnhvis.mechanicutilization.repository.AuthRepository;
 import com.adrnhvis.mechanicutilization.repository.DashboardRepository;
 import com.adrnhvis.mechanicutilization.ui.login.LoginActivity;
 import com.adrnhvis.mechanicutilization.util.Formatter;
+import com.adrnhvis.mechanicutilization.ui.BottomNavHelper;
 import com.adrnhvis.mechanicutilization.util.InsetsHelper;
 import com.adrnhvis.mechanicutilization.util.Result;
 
@@ -52,6 +53,8 @@ public class DashboardActivity extends AppCompatActivity {
         binding = ActivityDashboardBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         InsetsHelper.terapkanSystemBars(binding.getRoot());
+        setSupportActionBar(binding.toolbar);
+        BottomNavHelper.pasang(this, binding.bottomNav, R.id.nav_dashboard);
         setTitle(R.string.dashboard_title);
 
         DashboardRepository repository = new DashboardRepository(ApiClient.service());
@@ -288,14 +291,6 @@ public class DashboardActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == R.id.action_runs) {
-            startActivity(new Intent(this, com.adrnhvis.mechanicutilization.ui.runs.RunListActivity.class));
-            return true;
-        }
-        if (item.getItemId() == R.id.action_anomaly) {
-            startActivity(new Intent(this, com.adrnhvis.mechanicutilization.ui.anomaly.AnomalyActivity.class));
-            return true;
-        }
         if (item.getItemId() == R.id.action_logout) {
             new AuthRepository(App.tokens(), ApiClient.service()).logout(this::kembaliKeLogin);
             return true;
