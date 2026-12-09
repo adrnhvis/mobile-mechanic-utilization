@@ -27,7 +27,7 @@ Sisi server: repo `mechanic-utilization` (Laravel 13 + Filament 5), API read-onl
 
 ## Stack
 
-Java 17, AGP 8.1.4, minSdk 24, compileSdk 34. AppCompat + Material + ConstraintLayout, ViewModel + LiveData, Retrofit 2.9 + Gson 2.10.1 (Java Record). Pengujian: JUnit 4 dan Espresso.
+Java 17, AGP 8.7.3, Gradle 8.9, minSdk 24, compileSdk 35 (targetSdk 34). AppCompat + Material + ConstraintLayout, ViewModel + LiveData, Retrofit 2.9 + Gson 2.10.1 (Java Record). Pengujian: JUnit 4 dan Espresso.
 
 ## Menjalankan
 
@@ -54,6 +54,12 @@ gradlew.bat lintDebug
 
 Unit test mencakup deserialisasi JSON, repository terhadap `MockWebServer`, ViewModel (termasuk rotasi dan paginasi), `Formatter`, `TokenManager`, dan `AuthInterceptor`.
 
+Instrumentation test (`LoginFlowTest`) butuh server Laravel yang menyala dan kredensial uji:
+
+```
+gradlew.bat connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.soh_email=<email> -Pandroid.testInstrumentationRunnerArguments.soh_password=<password>
+```
+
 ### Uji di emulator
 
 1. Nyalakan AVD, lalu pasang APK debug:
@@ -66,7 +72,7 @@ Unit test mencakup deserialisasi JSON, repository terhadap `MockWebServer`, View
    - rotasi layar tidak memanggil server ulang dan filter Anomali tetap sinkron;
    - angka Dashboard dan Detail Run sama dengan panel web.
 
-Catatan: emulator API 36 tidak dapat dipakai `connectedDebugAndroidTest` pada AGP 8.1.4 (kegagalan UTP, bukan aplikasi). Gunakan AVD API 34/35 atau `adb shell am instrument` untuk instrumentation test.
+Catatan: dengan AGP 8.7.3, `connectedDebugAndroidTest` dapat berjalan langsung pada emulator API 36.
 
 ## Struktur
 
