@@ -538,7 +538,9 @@ testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
 | `mockwebserver` | Menguji `ApiService` + Gson + 401 tanpa server Laravel menyala. |
 | MPAndroidChart (opsional, tidak dipasang dulu) | Hanya jika grafik ditambah (§10). |
 
-> **Catatan upgrade M5.6:** AGP dinaikkan 8.1.4 → 8.7.3 dan Gradle wrapper 8.0 → 8.9; `compileSdk` 34 → 35 (`targetSdk` tetap 34 agar perilaku runtime tidak berubah). Versi di atas sudah disinkronkan dengan `app/build.gradle.kts`. Dengan AGP 8.7.3, `connectedDebugAndroidTest` dapat berjalan pada emulator API 36 (sebelumnya gagal di UTP).
+> **Catatan upgrade M5.6:** AGP dinaikkan 8.1.4 → 8.7.3 dan Gradle wrapper 8.0 → 8.9; `compileSdk` 34 → 35. Versi di atas sudah disinkronkan dengan `app/build.gradle.kts`. Dengan AGP 8.7.3, `connectedDebugAndroidTest` dapat berjalan pada emulator API 36 (sebelumnya gagal di UTP).
+>
+> **Catatan M5.8:** `targetSdk` dinaikkan 34 → 35. Edge-to-edge Android 15 ditangani `InsetsHelper` (padding system bar pada root tiap Activity + ikon bar sesuai mode terang/malam). Diperiksa visual di emulator API 36 untuk Login, Dashboard, Riwayat Run, dan Detail Run.
 
 ### 6.2 `AndroidManifest.xml`
 ```xml

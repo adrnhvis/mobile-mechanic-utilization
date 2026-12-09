@@ -27,7 +27,7 @@ Sisi server: repo `mechanic-utilization` (Laravel 13 + Filament 5), API read-onl
 
 ## Stack
 
-Java 17, AGP 8.7.3, Gradle 8.9, minSdk 24, compileSdk 35 (targetSdk 34). AppCompat + Material + ConstraintLayout, ViewModel + LiveData, Retrofit 2.9 + Gson 2.10.1 (Java Record). Pengujian: JUnit 4 dan Espresso.
+Java 17, AGP 8.7.3, Gradle 8.9, minSdk 24, compileSdk 35, targetSdk 35. AppCompat + Material + ConstraintLayout, ViewModel + LiveData, Retrofit 2.9 + Gson 2.10.1 (Java Record). Pengujian: JUnit 4 dan Espresso.
 
 ## Menjalankan
 

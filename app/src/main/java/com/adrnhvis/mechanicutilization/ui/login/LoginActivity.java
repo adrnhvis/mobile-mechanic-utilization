@@ -16,6 +16,7 @@ import com.adrnhvis.mechanicutilization.model.response.UserInfo;
 import com.adrnhvis.mechanicutilization.network.ApiClient;
 import com.adrnhvis.mechanicutilization.repository.AuthRepository;
 import com.adrnhvis.mechanicutilization.ui.dashboard.DashboardActivity;
+import com.adrnhvis.mechanicutilization.util.InsetsHelper;
 import com.adrnhvis.mechanicutilization.util.Result;
 
 /**
@@ -34,6 +35,7 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        InsetsHelper.terapkanSystemBars(binding.getRoot());
 
         AuthRepository repository = new AuthRepository(App.tokens(), ApiClient.service());
         viewModel = new ViewModelProvider(this, new LoginViewModel.Factory(repository))
