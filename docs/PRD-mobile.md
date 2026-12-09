@@ -506,10 +506,10 @@ android {
 
 dependencies {
     implementation("androidx.appcompat:appcompat:1.8.0")
-    implementation("com.google.android.material:material:1.13.0")
+    implementation("com.google.android.material:material:1.14.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.2")
-    implementation("androidx.lifecycle:lifecycle-viewmodel:2.6.2")
-    implementation("androidx.lifecycle:lifecycle-livedata:2.6.2")
+    implementation("androidx.lifecycle:lifecycle-viewmodel:2.11.1")
+    implementation("androidx.lifecycle:lifecycle-livedata:2.11.1")
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.google.code.gson:gson:2.10.1")
@@ -524,8 +524,8 @@ dependencies {
 ```kotlin
 implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 implementation("androidx.security:security-crypto:1.1.0")
-implementation("androidx.recyclerview:recyclerview:1.3.2")
-implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
+implementation("androidx.recyclerview:recyclerview:1.4.0")
+implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.2.0")
 testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
 ```
 
@@ -537,6 +537,8 @@ testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
 | `swiperefreshlayout` | Tarik untuk muat ulang di Dashboard. |
 | `mockwebserver` | Menguji `ApiService` + Gson + 401 tanpa server Laravel menyala. |
 | MPAndroidChart (opsional, tidak dipasang dulu) | Hanya jika grafik ditambah (§10). |
+
+> **Catatan upgrade M5.6:** AGP dinaikkan 8.1.4 → 8.7.3 dan Gradle wrapper 8.0 → 8.9; `compileSdk` 34 → 35 (`targetSdk` tetap 34 agar perilaku runtime tidak berubah). Versi di atas sudah disinkronkan dengan `app/build.gradle.kts`. Dengan AGP 8.7.3, `connectedDebugAndroidTest` dapat berjalan pada emulator API 36 (sebelumnya gagal di UTP).
 
 ### 6.2 `AndroidManifest.xml`
 ```xml
