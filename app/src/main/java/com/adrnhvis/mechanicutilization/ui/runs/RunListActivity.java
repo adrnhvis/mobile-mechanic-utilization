@@ -14,6 +14,7 @@ import com.adrnhvis.mechanicutilization.databinding.ActivityRunListBinding;
 import com.adrnhvis.mechanicutilization.model.response.RunSummary;
 import com.adrnhvis.mechanicutilization.network.ApiClient;
 import com.adrnhvis.mechanicutilization.repository.RunRepository;
+import com.adrnhvis.mechanicutilization.util.InsetsHelper;
 import com.adrnhvis.mechanicutilization.util.Result;
 
 import java.util.List;
@@ -32,6 +33,7 @@ public class RunListActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityRunListBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        InsetsHelper.terapkanSystemBars(binding.getRoot());
         setTitle(R.string.runs_title);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);

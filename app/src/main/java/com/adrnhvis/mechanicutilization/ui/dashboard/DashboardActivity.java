@@ -23,6 +23,7 @@ import com.adrnhvis.mechanicutilization.repository.AuthRepository;
 import com.adrnhvis.mechanicutilization.repository.DashboardRepository;
 import com.adrnhvis.mechanicutilization.ui.login.LoginActivity;
 import com.adrnhvis.mechanicutilization.util.Formatter;
+import com.adrnhvis.mechanicutilization.util.InsetsHelper;
 import com.adrnhvis.mechanicutilization.util.Result;
 
 import java.util.ArrayList;
@@ -50,6 +51,7 @@ public class DashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityDashboardBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        InsetsHelper.terapkanSystemBars(binding.getRoot());
         setTitle(R.string.dashboard_title);
 
         DashboardRepository repository = new DashboardRepository(ApiClient.service());
