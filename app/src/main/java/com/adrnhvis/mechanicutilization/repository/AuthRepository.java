@@ -3,12 +3,14 @@ package com.adrnhvis.mechanicutilization.repository;
 import androidx.annotation.NonNull;
 
 import com.adrnhvis.mechanicutilization.model.request.LoginRequest;
+import com.adrnhvis.mechanicutilization.model.response.ApiError;
 import com.adrnhvis.mechanicutilization.model.response.LoginResponse;
 import com.adrnhvis.mechanicutilization.model.response.UserInfo;
 import com.adrnhvis.mechanicutilization.model.response.Wrapped;
 import com.adrnhvis.mechanicutilization.network.ApiService;
 import com.adrnhvis.mechanicutilization.util.Result;
 import com.adrnhvis.mechanicutilization.util.TokenManager;
+import com.google.gson.Gson;
 
 import retrofit2.Call;
 import retrofit2.Response;
@@ -26,6 +28,7 @@ public class AuthRepository {
 
     private final TokenManager tokens;
     private final ApiService api;
+    private final Gson gson = new Gson();
 
     public AuthRepository(TokenManager tokens, ApiService api) {
         this.tokens = tokens;
@@ -47,7 +50,7 @@ public class AuthRepository {
                             tokens.save(body.token(), body.expiresAt());
                             onResult.onResult(new Result.Success<>(body.user()));
                         } else {
-                            onResult.onResult(new Result.Error<>(response.code(), null));
+                            onResult.onResult(new Result.Error<>(response.code(), pesanValidasi(response)));
                         }
                     }
 
@@ -58,9 +61,22 @@ public class AuthRepository {
                 });
     }
 
-    /** Memeriksa token tersimpan dengan /me. Tanpa token langsung dianggap tidak sah. */
+    /** Pesan dari body error Laravel (422), utamakan errors.email[0] (PRD §4.1). */
+    private String pesanValidasi(Response<?> response) {
+        if (response.errorBody() == null) {
+            return null;
+        }
+        try {
+            ApiError error = gson.fromJson(response.errorBody().string(), ApiError.class);
+            return error == null ? null : error.pesanPertama();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** Memeriksa token tersimpan dengan /me. Tanpa token atau sudah kedaluwarsa dianggap tidak sah. */
     public void cekSesi(@NonNull OnResult<UserInfo> onResult) {
-        if (!tokens.hasToken()) {
+        if (!tokens.hasValidToken()) {
             onResult.onResult(new Result.Error<>(401, null));
             return;
         }
