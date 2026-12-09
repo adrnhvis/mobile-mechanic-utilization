@@ -108,6 +108,7 @@ public class RunDetailActivity extends AppCompatActivity {
             binding.rvProfiles.setVisibility(View.GONE);
             binding.tvRecommendTitle.setVisibility(View.GONE);
             binding.rvRecommendations.setVisibility(View.GONE);
+            binding.btnScatter.setVisibility(View.GONE);
             if ("failed".equals(statusValue)) {
                 // Run gagal: pesan error saja, tanpa tombol muat ulang.
                 tampilStatus(false, error != null
@@ -136,6 +137,17 @@ public class RunDetailActivity extends AppCompatActivity {
         binding.tvKScores.setText(buatTabelK(d));
         isiProfil(d);
         isiRekomendasi(d);
+
+        binding.btnScatter.setVisibility(View.VISIBLE);
+        java.util.ArrayList<String> fitur = d.run().usedFeatures() == null
+                ? new java.util.ArrayList<>() : new java.util.ArrayList<>(d.run().usedFeatures());
+        int idRun = d.run().id();
+        binding.btnScatter.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ScatterActivity.class);
+            intent.putExtra(EXTRA_RUN_ID, idRun);
+            intent.putExtra(ScatterActivity.EXTRA_FEATURES, fitur);
+            startActivity(intent);
+        });
     }
 
     private static String angka(Integer nilai) {

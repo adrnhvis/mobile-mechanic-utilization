@@ -39,6 +39,11 @@
             android:label="@string/run_detail_title"
             android:parentActivityName=".ui.runs.RunListActivity" />
         <activity
+            android:name=".ui.runs.ScatterActivity"
+            android:exported="false"
+            android:label="@string/scatter_title"
+            android:parentActivityName=".ui.runs.RunDetailActivity" />
+        <activity
             android:name=".ui.anomaly.AnomalyActivity"
             android:exported="false"
             android:label="@string/anomaly_title"

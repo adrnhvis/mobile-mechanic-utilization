@@ -24,6 +24,7 @@ public record RunDetail(
             @SerializedName("selected_k") Integer selectedK,
             Double silhouette,
             @SerializedName("quality_flag") String qualityFlag,
+            @SerializedName("used_features") List<String> usedFeatures,
             RunSummary.RunError error) {}
 
     public record KScore(int k, Double silhouette, Double inertia,

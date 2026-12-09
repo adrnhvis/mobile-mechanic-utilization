@@ -94,7 +94,7 @@ public class ModelDeserializationTest {
                 + "\"run\":{\"id\":6,\"status\":{\"value\":\"completed\",\"label\":\"Selesai\"},"
                 + "\"unit\":{\"value\":\"daily\",\"label\":\"Harian\"},\"date_from\":\"2026-09-01\","
                 + "\"date_to\":\"2026-11-30\",\"n_points\":85,\"selected_k\":2,\"silhouette\":0.3833,"
-                + "\"quality_flag\":\"ok\",\"error\":null},"
+                + "\"quality_flag\":\"ok\",\"used_features\":[\"active_mo_count\",\"vst_demand_minutes\"],\"error\":null},"
                 + "\"k_scores\":[{\"k\":2,\"silhouette\":0.3833,\"inertia\":221.4,\"is_selected\":true}],"
                 + "\"profiles\":[{\"label\":{\"value\":\"normal\",\"label\":\"Normal\"},\"member_count\":51,"
                 + "\"member_percent\":60,\"feature_means\":[{\"feature\":\"vst_demand_minutes\",\"value\":1820}],"
@@ -110,6 +110,7 @@ public class ModelDeserializationTest {
 
         assertEquals(6, d.run().id());
         assertEquals(Integer.valueOf(2), d.run().selectedK());
+        assertEquals("vst_demand_minutes", d.run().usedFeatures().get(1));
         assertTrue(d.kScores().get(0).isSelected());
         assertEquals("normal", d.profiles().get(0).label().value());
         assertEquals(Integer.valueOf(2), d.recommendations().get(0).mechanicsPerShift());

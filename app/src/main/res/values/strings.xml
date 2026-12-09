@@ -55,6 +55,13 @@
     <string name="section_k_scores">Skor per k</string>
     <string name="section_profiles">Profil cluster</string>
     <string name="section_recommendation">Rekomendasi kapasitas</string>
+    <string name="scatter_button">Lihat sebaran hasil</string>
+    <string name="scatter_title">Sebaran Hasil Run</string>
+    <string name="scatter_axis_x">Sumbu X</string>
+    <string name="scatter_axis_y">Sumbu Y</string>
+    <string name="scatter_no_features">Fitur run tidak tersedia untuk grafik.</string>
+    <string name="scatter_empty">Tidak ada titik hasil untuk run ini.</string>
+    <string name="scatter_legend_item">● %1$s</string>
     <string name="run_profile_members">%1$s · %2$d hari (%3$d%%)</string>
     <string name="run_profile_warning">VST dari default di atas 30%</string>
     <string name="run_rec_need">Kebutuhan %1$s per hari</string>
