@@ -31,7 +31,27 @@ public class ScatterView extends View {
     private final Paint paintSumbu = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint paintTeks = new Paint(Paint.ANTI_ALIAS_FLAG);
 
+    public interface OnPointClick {
+        void onPointClick(RunResultItem titik);
+    }
+
+    private static final class TitikGambar {
+        RunResultItem item;
+        float x;
+        float y;
+
+        TitikGambar(RunResultItem item, float x, float y) {
+            this.item = item;
+            this.x = x;
+            this.y = y;
+        }
+    }
+
     private List<RunResultItem> titik = new ArrayList<>();
+    private final List<TitikGambar> tergambar = new ArrayList<>();
+    private int jumlahTergambar;
+    private RunResultItem terpilih;
+    private OnPointClick pointClickListener;
     private int sumbuX = 0;
     private int sumbuY = 1;
     private final Map<String, Integer> warnaPerLabel = new LinkedHashMap<>();
@@ -51,6 +71,7 @@ public class ScatterView extends View {
     }
 
     private void init() {
+        setClickable(true);
         paintSumbu.setColor(Color.parseColor("#9E9E9E"));
         paintSumbu.setStrokeWidth(2f);
         paintTeks.setColor(Color.parseColor("#424242"));
@@ -60,10 +81,18 @@ public class ScatterView extends View {
 
     public void setData(List<RunResultItem> data, int sumbuX, int sumbuY) {
         this.titik = data == null ? new ArrayList<>() : data;
+        this.terpilih = null;
+        while (tergambar.size() < this.titik.size()) {
+            tergambar.add(new TitikGambar(null, 0, 0));
+        }
         this.sumbuX = Math.max(0, sumbuX);
         this.sumbuY = Math.max(0, sumbuY);
         hitungRentang();
         invalidate();
+    }
+
+    public void setOnPointClickListener(OnPointClick listener) {
+        this.pointClickListener = listener;
     }
 
     /** Label cluster beserta warnanya, untuk legenda di Activity. */
@@ -152,6 +181,7 @@ public class ScatterView extends View {
         canvas.drawText(Formatter.angkaRingkas(minY), dp(4), bawah, paintTeks);
 
         float radius = dp(5);
+        int idx = 0;
         for (RunResultItem t : titik) {
             Double x = nilai(t, sumbuX);
             Double y = nilai(t, sumbuY);
@@ -160,10 +190,52 @@ public class ScatterView extends View {
             }
             float px = kiri + (float) ((x - minX) / (maxX - minX)) * (kanan - kiri);
             float py = bawah - (float) ((y - minY) / (maxY - minY)) * (bawah - atas);
+            TitikGambar g = tergambar.get(idx);
+            g.item = t;
+            g.x = px;
+            g.y = py;
+            idx++;
             paintTitik.setColor(warnaPerLabel.getOrDefault(labelDari(t), Color.BLACK));
             paintTitik.setStyle(t.censored() ? Paint.Style.STROKE : Paint.Style.FILL);
             canvas.drawCircle(px, py, radius, paintTitik);
+            if (t == terpilih) {
+                paintTitik.setColor(Color.parseColor("#212121"));
+                paintTitik.setStyle(Paint.Style.STROKE);
+                canvas.drawCircle(px, py, radius + dp(4), paintTitik);
+            }
         }
+        jumlahTergambar = idx;
+    }
+
+    @Override
+    public boolean performClick() {
+        return super.performClick();
+    }
+
+    /** Ketukan memilih titik terdekat dalam jarak sentuh dan memberi tahu Activity. */
+    @Override
+    public boolean onTouchEvent(android.view.MotionEvent event) {
+        if (event.getAction() == android.view.MotionEvent.ACTION_UP && pointClickListener != null) {
+            float batas = dp(28);
+            TitikGambar terdekat = null;
+            float jarakTerbaik = Float.MAX_VALUE;
+            for (int i = 0; i < jumlahTergambar; i++) {
+                TitikGambar g = tergambar.get(i);
+                float jarak = (float) Math.hypot(g.x - event.getX(), g.y - event.getY());
+                if (jarak < jarakTerbaik) {
+                    jarakTerbaik = jarak;
+                    terdekat = g;
+                }
+            }
+            if (terdekat != null && jarakTerbaik <= batas) {
+                terpilih = terdekat.item;
+                invalidate();
+                performClick();
+                pointClickListener.onPointClick(terdekat.item);
+                return true;
+            }
+        }
+        return super.onTouchEvent(event);
     }
 
     private float dp(float nilai) {

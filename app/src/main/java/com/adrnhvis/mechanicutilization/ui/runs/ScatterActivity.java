@@ -17,8 +17,10 @@ import com.adrnhvis.mechanicutilization.model.response.RunResultItem;
 import com.adrnhvis.mechanicutilization.network.ApiClient;
 import com.adrnhvis.mechanicutilization.repository.RunRepository;
 import com.adrnhvis.mechanicutilization.ui.login.LoginActivity;
+import com.adrnhvis.mechanicutilization.util.Formatter;
 import com.adrnhvis.mechanicutilization.util.InsetsHelper;
 import com.adrnhvis.mechanicutilization.util.Result;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -66,6 +68,7 @@ public class ScatterActivity extends AppCompatActivity {
         }
 
         pasangDropdown();
+        binding.scatter.setOnPointClickListener(this::tampilkanDetailTitik);
         binding.state.stateRetry.setOnClickListener(v -> viewModel.muatUlang());
         viewModel.getTitik().observe(this, this::tampilkan);
         viewModel.mulai();
@@ -144,6 +147,33 @@ public class ScatterActivity extends AppCompatActivity {
             binding.containerLegend.addView(tv);
             pertama = false;
         }
+    }
+
+    /** Dialog detail satu titik: tanggal, cluster, silhouette, jarak, status, dan nilai fitur. */
+    private void tampilkanDetailTitik(RunResultItem t) {
+        String label = t.label() == null ? Formatter.DASH
+                : (t.label().label() != null ? t.label().label() : t.label().value());
+        StringBuilder isi = new StringBuilder(label);
+        isi.append('\n').append(getString(R.string.scatter_detail_silhouette,
+                Formatter.silhouette(t.silhouetteSample())));
+        isi.append('\n').append(getString(R.string.scatter_detail_distance,
+                Formatter.angkaRingkas(t.distanceToCentroid())));
+        isi.append('\n').append(getString(R.string.scatter_detail_censored,
+                getString(t.censored() ? R.string.scatter_yes : R.string.scatter_no)));
+        isi.append('\n').append(getString(R.string.scatter_detail_outlier,
+                getString(t.outlier() ? R.string.scatter_yes : R.string.scatter_no)));
+        if (t.featureValues() != null) {
+            for (int i = 0; i < t.featureValues().size(); i++) {
+                String nama = i < fitur.size() ? fitur.get(i).replace('_', ' ') : Formatter.DASH;
+                isi.append('\n').append(nama).append(": ")
+                        .append(Formatter.angkaRingkas(t.featureValues().get(i)));
+            }
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(Formatter.tanggal(t.periodStart()))
+                .setMessage(isi.toString())
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
     }
 
     /** @param tombolCoba true untuk error jaringan atau server. */
