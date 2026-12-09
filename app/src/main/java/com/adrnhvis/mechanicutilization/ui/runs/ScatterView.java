@@ -30,6 +30,7 @@ public class ScatterView extends View {
     private final Paint paintTitik = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint paintSumbu = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint paintTeks = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private int warnaPilih = Color.BLACK;
 
     public interface OnPointClick {
         void onPointClick(RunResultItem titik);
@@ -72,9 +73,10 @@ public class ScatterView extends View {
 
     private void init() {
         setClickable(true);
-        paintSumbu.setColor(Color.parseColor("#9E9E9E"));
+        paintSumbu.setColor(warnaTema(com.google.android.material.R.attr.colorOnSurfaceVariant));
         paintSumbu.setStrokeWidth(2f);
-        paintTeks.setColor(Color.parseColor("#424242"));
+        paintTeks.setColor(warnaTema(com.google.android.material.R.attr.colorOnSurface));
+        warnaPilih = paintTeks.getColor();
         paintTeks.setTextSize(sp(11));
         paintTitik.setStrokeWidth(dp(2));
     }
@@ -199,7 +201,7 @@ public class ScatterView extends View {
             paintTitik.setStyle(t.censored() ? Paint.Style.STROKE : Paint.Style.FILL);
             canvas.drawCircle(px, py, radius, paintTitik);
             if (t == terpilih) {
-                paintTitik.setColor(Color.parseColor("#212121"));
+                paintTitik.setColor(warnaPilih);
                 paintTitik.setStyle(Paint.Style.STROKE);
                 canvas.drawCircle(px, py, radius + dp(4), paintTitik);
             }
@@ -240,6 +242,13 @@ public class ScatterView extends View {
 
     private float dp(float nilai) {
         return nilai * getResources().getDisplayMetrics().density;
+    }
+
+    private int warnaTema(int attr) {
+        android.content.res.TypedArray a = getContext().obtainStyledAttributes(new int[]{attr});
+        int warna = a.getColor(0, Color.BLACK);
+        a.recycle();
+        return warna;
     }
 
     private float sp(float nilai) {

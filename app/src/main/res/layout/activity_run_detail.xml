@@ -63,12 +63,19 @@
                     android:textAppearance="?attr/textAppearanceBodySmall" />
             </com.google.android.material.card.MaterialCardView>
 
-            <TextView
-                android:id="@+id/tv_summary"
-                android:layout_width="wrap_content"
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Material3.CardView.Outlined"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:textAppearance="?attr/textAppearanceBodyMedium" />
+                app:contentPadding="12dp">
+
+                <TextView
+                    android:id="@+id/tv_summary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/tv_k_scores_title"
@@ -78,11 +85,23 @@
                 android:text="@string/section_k_scores"
                 android:textAppearance="?attr/textAppearanceTitleMedium" />
 
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_k_scores"
+                style="@style/Widget.Material3.CardView.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:contentPadding="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
             <com.adrnhvis.mechanicutilization.ui.runs.SilhouetteBarView
                 android:id="@+id/chart_k_scores"
                 android:layout_width="match_parent"
                 android:layout_height="160dp"
-                android:layout_marginTop="8dp"
                 android:contentDescription="@string/section_k_scores" />
 
             <TextView
@@ -92,6 +111,8 @@
                 android:layout_marginTop="8dp"
                 android:fontFamily="monospace"
                 android:textAppearance="?attr/textAppearanceBodyMedium" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/tv_profiles_title"
@@ -126,6 +147,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:minHeight="52dp"
                 android:text="@string/scatter_button"
                 android:visibility="gone" />
         </LinearLayout>
