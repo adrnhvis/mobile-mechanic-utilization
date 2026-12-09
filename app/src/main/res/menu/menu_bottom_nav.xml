@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu navigasi utama: Dashboard, Riwayat Run, Anomali. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_dashboard"
+        android:icon="@drawable/ic_nav_dashboard"
+        android:title="@string/nav_dashboard" />
+    <item
+        android:id="@+id/nav_runs"
+        android:icon="@drawable/ic_nav_history"
+        android:title="@string/nav_runs" />
+    <item
+        android:id="@+id/nav_anomaly"
+        android:icon="@drawable/ic_nav_warning"
+        android:title="@string/nav_anomaly" />
+</menu>

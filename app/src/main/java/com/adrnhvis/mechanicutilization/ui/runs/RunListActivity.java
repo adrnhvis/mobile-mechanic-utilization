@@ -14,6 +14,7 @@ import com.adrnhvis.mechanicutilization.databinding.ActivityRunListBinding;
 import com.adrnhvis.mechanicutilization.model.response.RunSummary;
 import com.adrnhvis.mechanicutilization.network.ApiClient;
 import com.adrnhvis.mechanicutilization.repository.RunRepository;
+import com.adrnhvis.mechanicutilization.ui.BottomNavHelper;
 import com.adrnhvis.mechanicutilization.util.InsetsHelper;
 import com.adrnhvis.mechanicutilization.util.Result;
 
@@ -34,10 +35,9 @@ public class RunListActivity extends AppCompatActivity {
         binding = ActivityRunListBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         InsetsHelper.terapkanSystemBars(binding.getRoot());
+        setSupportActionBar(binding.toolbar);
+        BottomNavHelper.pasang(this, binding.bottomNav, R.id.nav_runs);
         setTitle(R.string.runs_title);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
 
         RunRepository repository = new RunRepository(ApiClient.service());
         viewModel = new ViewModelProvider(this, new RunListViewModel.Factory(repository))

@@ -16,6 +16,7 @@ import com.adrnhvis.mechanicutilization.network.ApiClient;
 import com.adrnhvis.mechanicutilization.repository.RunRepository;
 import com.adrnhvis.mechanicutilization.ui.login.LoginActivity;
 import com.adrnhvis.mechanicutilization.util.Formatter;
+import com.adrnhvis.mechanicutilization.ui.BottomNavHelper;
 import com.adrnhvis.mechanicutilization.util.InsetsHelper;
 import com.adrnhvis.mechanicutilization.util.Result;
 
@@ -41,6 +42,7 @@ public class RunDetailActivity extends AppCompatActivity {
         binding = ActivityRunDetailBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         InsetsHelper.terapkanSystemBars(binding.getRoot());
+        setSupportActionBar(binding.toolbar);
         setTitle(R.string.run_detail_title);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);

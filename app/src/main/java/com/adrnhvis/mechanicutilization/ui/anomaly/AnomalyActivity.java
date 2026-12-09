@@ -17,6 +17,7 @@ import com.adrnhvis.mechanicutilization.model.response.AnomalyItem;
 import com.adrnhvis.mechanicutilization.network.ApiClient;
 import com.adrnhvis.mechanicutilization.repository.AnomalyRepository;
 import com.adrnhvis.mechanicutilization.ui.login.LoginActivity;
+import com.adrnhvis.mechanicutilization.ui.BottomNavHelper;
 import com.adrnhvis.mechanicutilization.util.InsetsHelper;
 import com.adrnhvis.mechanicutilization.util.Result;
 
@@ -44,10 +45,9 @@ public class AnomalyActivity extends AppCompatActivity {
         binding = ActivityAnomalyBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         InsetsHelper.terapkanSystemBars(binding.getRoot());
+        setSupportActionBar(binding.toolbar);
+        BottomNavHelper.pasang(this, binding.bottomNav, R.id.nav_anomaly);
         setTitle(R.string.anomaly_title);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
 
         AnomalyRepository repository = new AnomalyRepository(ApiClient.service());
         viewModel = new ViewModelProvider(this, new AnomalyViewModel.Factory(repository))

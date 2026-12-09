@@ -27,11 +27,13 @@
         </activity>
         <activity
             android:name=".ui.dashboard.DashboardActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:launchMode="singleTop" />
         <activity
             android:name=".ui.runs.RunListActivity"
             android:exported="false"
             android:label="@string/runs_title"
+            android:launchMode="singleTop"
             android:parentActivityName=".ui.dashboard.DashboardActivity" />
         <activity
             android:name=".ui.runs.RunDetailActivity"
@@ -47,6 +49,7 @@
             android:name=".ui.anomaly.AnomalyActivity"
             android:exported="false"
             android:label="@string/anomaly_title"
+            android:launchMode="singleTop"
             android:parentActivityName=".ui.dashboard.DashboardActivity" />
     </application>
 

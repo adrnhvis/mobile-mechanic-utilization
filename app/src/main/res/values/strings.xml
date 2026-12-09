@@ -35,8 +35,9 @@
     <string name="anomaly_banner">%1$d anomali pada periode ini</string>
     <string name="anomaly_none">Tidak ada anomali pada periode ini.</string>
     <string name="menu_logout">Keluar</string>
-    <string name="menu_runs">Riwayat Run</string>
-    <string name="menu_anomaly">Anomali</string>
+    <string name="nav_dashboard">Beranda</string>
+    <string name="nav_runs">Riwayat</string>
+    <string name="nav_anomaly">Anomali</string>
 
     <string name="runs_title">Riwayat Run</string>
     <string name="runs_empty">Belum ada run K-Means.</string>
