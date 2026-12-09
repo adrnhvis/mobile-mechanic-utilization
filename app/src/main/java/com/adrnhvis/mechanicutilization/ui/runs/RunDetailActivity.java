@@ -103,6 +103,7 @@ public class RunDetailActivity extends AppCompatActivity {
             // Run gagal atau belum selesai: tidak ada angka untuk ditampilkan.
             binding.tvSummary.setText("");
             binding.tvKScoresTitle.setVisibility(View.GONE);
+            binding.chartKScores.setVisibility(View.GONE);
             binding.tvKScores.setVisibility(View.GONE);
             binding.tvProfilesTitle.setVisibility(View.GONE);
             binding.rvProfiles.setVisibility(View.GONE);
@@ -123,6 +124,7 @@ public class RunDetailActivity extends AppCompatActivity {
         tampilStatus(false, null, false);
 
         binding.tvKScoresTitle.setVisibility(View.VISIBLE);
+        binding.chartKScores.setVisibility(View.VISIBLE);
         binding.tvKScores.setVisibility(View.VISIBLE);
         binding.tvProfilesTitle.setVisibility(View.VISIBLE);
         binding.rvProfiles.setVisibility(View.VISIBLE);
@@ -135,6 +137,7 @@ public class RunDetailActivity extends AppCompatActivity {
                 Formatter.silhouette(d.run().silhouette())));
 
         binding.tvKScores.setText(buatTabelK(d));
+        binding.chartKScores.setSkor(d.kScores());
         isiProfil(d);
         isiRekomendasi(d);
 

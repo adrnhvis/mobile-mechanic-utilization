@@ -626,7 +626,7 @@ Base URL disimpan di `BuildConfig` (`buildConfigField("String", "BASE_URL", "\"h
 1. **HTTP tanpa TLS.** Token dikirim tanpa enkripsi di jaringan lokal. Cukup untuk demo; produksi wajib HTTPS.
 2. **Token tidak bisa dicabut dari web.** Belum ada layar daftar perangkat di panel. Pencabutan hanya lewat logout di aplikasi.
 3. **Respons dashboard setahun cukup besar** (34 kunci termasuk per mekanik). Jika lambat di HP, perlu endpoint ringkas di sisi server.
-4. **Belum ada grafik.** Grafik utilisasi per periode, silhouette per k, dan scatter cluster hanya di web. Endpoint `results` sudah siap bila nanti ditambah MPAndroidChart.
+4. **Grafik utilisasi per periode belum ada** di aplikasi (tidak ada endpoint seri waktu di server). Grafik silhouette per k (Detail Run) dan scatter cluster (`ScatterView` canvas custom, M5.9–M5.10) sudah tersedia di aplikasi; MPAndroidChart tidak dipakai.
 5. **Tidak ada mode offline.** Tanpa jaringan, layar menampilkan error.
 6. **Data awal sintetis.** Angka (misalnya efisiensi di atas 100%) mengikuti keterbatasan data demo yang sama dengan web.
 

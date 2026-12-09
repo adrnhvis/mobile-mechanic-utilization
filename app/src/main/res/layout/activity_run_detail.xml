@@ -66,10 +66,18 @@
                 android:text="@string/section_k_scores"
                 android:textAppearance="?attr/textAppearanceTitleMedium" />
 
+            <com.adrnhvis.mechanicutilization.ui.runs.SilhouetteBarView
+                android:id="@+id/chart_k_scores"
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                android:layout_marginTop="8dp"
+                android:contentDescription="@string/section_k_scores" />
+
             <TextView
                 android:id="@+id/tv_k_scores"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
                 android:fontFamily="monospace"
                 android:textAppearance="?attr/textAppearanceBodyMedium" />
 
