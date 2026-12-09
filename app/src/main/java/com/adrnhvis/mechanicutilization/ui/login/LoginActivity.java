@@ -73,6 +73,7 @@ public class LoginActivity extends AppCompatActivity {
         sedangLogin = true;
         tampilMemuat(true);
         tampilError(null);
+        binding.tilEmail.setError(null);
 
         String deviceName = Build.MODEL;
         viewModel.login(email, password, deviceName, hasil -> runOnUiThread(() -> {
@@ -81,9 +82,21 @@ public class LoginActivity extends AppCompatActivity {
             if (hasil instanceof Result.Success) {
                 bukaDashboard();
             } else {
-                tampilError(pesanError(((Result.Error<UserInfo>) hasil).getHttpCode()));
+                Result.Error<UserInfo> error = (Result.Error<UserInfo>) hasil;
+                tampilKesalahanLogin(error.getHttpCode(), error.getMessage());
             }
         }));
+    }
+
+    /** 422 dengan pesan dari server ditampilkan di bawah field email (PRD §4.1). */
+    private void tampilKesalahanLogin(int kode, String pesanServer) {
+        binding.tilEmail.setError(null);
+        if (kode == 422 && pesanServer != null) {
+            tampilError(null);
+            binding.tilEmail.setError(pesanServer);
+            return;
+        }
+        tampilError(pesanError(kode));
     }
 
     private String pesanError(int kode) {

@@ -97,6 +97,28 @@ public class AuthRepositoryTest {
     }
 
     @Test
+    public void login_422_membawa_pesan_errors_email() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(422).setBody(
+                "{\"message\":\"Data tidak valid.\",\"errors\":{\"email\":[\"Email wajib diisi.\"]}}"));
+
+        Result<UserInfo> hasil = tunggu((cb) -> repo.login("x@y.z", "salah", "Pixel 7", cb));
+
+        assertTrue(hasil instanceof Result.Error);
+        assertEquals(422, ((Result.Error<UserInfo>) hasil).getHttpCode());
+        assertEquals("Email wajib diisi.", ((Result.Error<UserInfo>) hasil).getMessage());
+    }
+
+    @Test
+    public void cek_sesi_dengan_token_kedaluwarsa_tidak_memanggil_server() throws Exception {
+        tokens.save("1|abc", "2020-01-01T00:00:00+07:00");
+
+        Result<UserInfo> hasil = tunggu((cb) -> repo.cekSesi(cb));
+
+        assertEquals(401, ((Result.Error<UserInfo>) hasil).getHttpCode());
+        assertEquals(0, server.getRequestCount());
+    }
+
+    @Test
     public void login_terlalu_sering_mengembalikan_429() throws Exception {
         server.enqueue(new MockResponse().setResponseCode(429));
 
