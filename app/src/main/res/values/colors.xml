@@ -2,4 +2,17 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Warna chip status run (PRD §4.3): completed hijau, failed merah, lainnya abu-abu. -->
+    <color name="chip_run_completed_bg">#C8E6C9</color>
+    <color name="chip_run_completed_text">#1B5E20</color>
+    <color name="chip_run_failed_bg">#FFCDD2</color>
+    <color name="chip_run_failed_text">#B3261E</color>
+    <color name="chip_run_neutral_bg">#E0E0E0</color>
+    <color name="chip_run_neutral_text">#424242</color>
+
+    <!-- Warna teks gap rekomendasi (PRD §4.4): danger merah, success hijau, gray abu-abu. -->
+    <color name="gap_danger">#B3261E</color>
+    <color name="gap_success">#2E7D32</color>
+    <color name="gap_gray">#757575</color>
 </resources>

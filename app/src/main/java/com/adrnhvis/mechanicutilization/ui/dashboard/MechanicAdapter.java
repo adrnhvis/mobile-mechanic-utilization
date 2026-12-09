@@ -50,6 +50,7 @@ public class MechanicAdapter extends ListAdapter<MechanicStat, MechanicAdapter.H
         private final TextView name;
         private final TextView util;
         private final TextView eff;
+        private final TextView recorded;
 
         Holder(@NonNull View itemView) {
             super(itemView);
@@ -57,6 +58,7 @@ public class MechanicAdapter extends ListAdapter<MechanicStat, MechanicAdapter.H
             name = itemView.findViewById(R.id.tv_name);
             util = itemView.findViewById(R.id.tv_util);
             eff = itemView.findViewById(R.id.tv_eff);
+            recorded = itemView.findViewById(R.id.tv_recorded);
         }
 
         void bind(MechanicStat m) {
@@ -64,6 +66,8 @@ public class MechanicAdapter extends ListAdapter<MechanicStat, MechanicAdapter.H
             name.setText(m.name() == null ? Formatter.DASH : m.name());
             util.setText(Formatter.basisPointKePersen(m.utilizationBp()));
             eff.setText(Formatter.basisPointKePersen(m.efficiencyBp()));
+            recorded.setText(itemView.getContext().getString(R.string.mechanic_recorded,
+                    Formatter.menitKeJam(m.recordedMinutes())));
         }
     }
 }

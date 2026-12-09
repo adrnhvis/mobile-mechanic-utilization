@@ -33,9 +33,13 @@ public record RunDetail(
             EnumValue label,
             @SerializedName("member_count") int memberCount,
             @SerializedName("member_percent") int memberPercent,
+            @SerializedName("feature_means") List<FeatureMean> featureMeans,
             @SerializedName("censored_percent") Double censoredPercent,
             @SerializedName("vst_default_percent") Double vstDefaultPercent,
             @SerializedName("vst_default_warning") boolean vstDefaultWarning) {}
+
+    /** Rata-rata fitur pada satu cluster, mis. vst_demand_minutes = 1820. */
+    public record FeatureMean(String feature, Double value) {}
 
     public record Recommendation(
             EnumValue label,

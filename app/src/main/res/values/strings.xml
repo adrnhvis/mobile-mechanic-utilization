@@ -25,6 +25,7 @@
     <string name="section_mo">Status MO</string>
     <string name="section_shift">Per shift</string>
     <string name="section_mechanic">Per mekanik</string>
+    <string name="mechanic_recorded">Tercatat %1$s</string>
     <string name="shift_morning">Pagi</string>
     <string name="shift_evening">Sore</string>
     <string name="shift_overnight">Malam</string>
@@ -39,6 +40,13 @@
 
     <string name="runs_title">Riwayat Run</string>
     <string name="runs_empty">Belum ada run K-Means.</string>
+    <string name="run_title">Run #%1$d</string>
+    <string name="run_range">%1$s – %2$s</string>
+    <string name="run_summary">%1$s hari · k=%2$s · silhouette %3$s</string>
+    <string name="run_pending_short">Masih diproses</string>
+    <string name="run_weak_short">⚠ Struktur cluster lemah</string>
+    <string name="run_detail_summary">Rentang %1$s – %2$s\nn = %3$s hari · k terpilih = %4$s · silhouette %5$s</string>
+    <string name="run_profile_censored_vst">Tersensor %1$s%% · VST dari default %2$s%%</string>
     <string name="run_detail_title">Detail Run</string>
     <string name="run_weak_banner">Hasil ini lemah: silhouette rendah atau data kurang. Gunakan dengan hati-hati.</string>
     <string name="run_pending_message">Run masih diproses. Muat ulang beberapa saat lagi.</string>
@@ -47,6 +55,12 @@
     <string name="section_k_scores">Skor per k</string>
     <string name="section_profiles">Profil cluster</string>
     <string name="section_recommendation">Rekomendasi kapasitas</string>
+    <string name="run_profile_members">%1$s · %2$d hari (%3$d%%)</string>
+    <string name="run_profile_warning">VST dari default di atas 30%</string>
+    <string name="run_rec_need">Kebutuhan %1$s per hari</string>
+    <string name="run_rec_capacity">Kapasitas %1$s per mekanik</string>
+    <string name="run_rec_mechanics">Mekanik/hari %1$s · per shift %2$s</string>
+    <string name="run_rec_contract">Kontrak %1$s per shift</string>
     <string name="anomaly_title">Anomali Data</string>
     <string name="anomaly_filter_all">Semua</string>
     <string name="anomaly_filter_error">Error</string>

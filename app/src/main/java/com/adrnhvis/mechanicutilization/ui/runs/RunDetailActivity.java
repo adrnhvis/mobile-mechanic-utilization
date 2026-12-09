@@ -2,12 +2,11 @@ package com.adrnhvis.mechanicutilization.ui.runs;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.graphics.Color;
 import android.view.View;
-import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.adrnhvis.mechanicutilization.R;
 import com.adrnhvis.mechanicutilization.databinding.ActivityRunDetailBinding;
@@ -32,6 +31,8 @@ public class RunDetailActivity extends AppCompatActivity {
 
     private RunDetailViewModel viewModel;
     private ActivityRunDetailBinding binding;
+    private ProfileAdapter profileAdapter;
+    private RecommendationAdapter recommendationAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,6 +50,14 @@ public class RunDetailActivity extends AppCompatActivity {
                 .get(RunDetailViewModel.class);
 
         binding.state.stateRetry.setOnClickListener(v -> viewModel.muatUlang());
+
+        profileAdapter = new ProfileAdapter();
+        recommendationAdapter = new RecommendationAdapter();
+        binding.rvProfiles.setLayoutManager(new LinearLayoutManager(this));
+        binding.rvProfiles.setAdapter(profileAdapter);
+        binding.rvRecommendations.setLayoutManager(new LinearLayoutManager(this));
+        binding.rvRecommendations.setAdapter(recommendationAdapter);
+
         viewModel.getDetail().observe(this, this::tampilkan);
         viewModel.mulai();
     }
@@ -94,9 +103,9 @@ public class RunDetailActivity extends AppCompatActivity {
             binding.tvKScoresTitle.setVisibility(View.GONE);
             binding.tvKScores.setVisibility(View.GONE);
             binding.tvProfilesTitle.setVisibility(View.GONE);
-            binding.containerProfiles.setVisibility(View.GONE);
+            binding.rvProfiles.setVisibility(View.GONE);
             binding.tvRecommendTitle.setVisibility(View.GONE);
-            binding.containerRecommend.setVisibility(View.GONE);
+            binding.rvRecommendations.setVisibility(View.GONE);
             if ("failed".equals(statusValue)) {
                 // Run gagal: pesan error saja, tanpa tombol muat ulang.
                 tampilStatus(false, error != null
@@ -113,18 +122,22 @@ public class RunDetailActivity extends AppCompatActivity {
         binding.tvKScoresTitle.setVisibility(View.VISIBLE);
         binding.tvKScores.setVisibility(View.VISIBLE);
         binding.tvProfilesTitle.setVisibility(View.VISIBLE);
-        binding.containerProfiles.setVisibility(View.VISIBLE);
+        binding.rvProfiles.setVisibility(View.VISIBLE);
         binding.tvRecommendTitle.setVisibility(View.VISIBLE);
-        binding.containerRecommend.setVisibility(View.VISIBLE);
+        binding.rvRecommendations.setVisibility(View.VISIBLE);
 
-        binding.tvSummary.setText(
-                "Rentang " + d.run().dateFrom() + " s.d. " + d.run().dateTo()
-                        + "\nn = " + d.run().nPoints() + " hari · k terpilih = " + d.run().selectedK()
-                        + " · silhouette " + Formatter.silhouette(d.run().silhouette()));
+        binding.tvSummary.setText(getString(R.string.run_detail_summary,
+                Formatter.tanggal(d.run().dateFrom()), Formatter.tanggal(d.run().dateTo()),
+                angka(d.run().nPoints()), angka(d.run().selectedK()),
+                Formatter.silhouette(d.run().silhouette())));
 
         binding.tvKScores.setText(buatTabelK(d));
         isiProfil(d);
         isiRekomendasi(d);
+    }
+
+    private static String angka(Integer nilai) {
+        return nilai == null ? Formatter.DASH : String.valueOf(nilai);
     }
 
     private String buatTabelK(RunDetail d) {
@@ -143,60 +156,12 @@ public class RunDetailActivity extends AppCompatActivity {
     }
 
     private void isiProfil(RunDetail d) {
-        binding.containerProfiles.removeAllViews();
-        if (d.profiles() == null) {
-            return;
-        }
-        for (RunDetail.Profile p : d.profiles()) {
-            TextView tv = new TextView(this);
-            tv.setTextAppearance(android.R.style.TextAppearance_Material_Body1);
-            StringBuilder sb = new StringBuilder();
-            sb.append(p.label() == null ? Formatter.DASH : p.label().label())
-                    .append(" — ").append(p.memberCount()).append(" hari (")
-                    .append(p.memberPercent()).append("%)\n");
-            sb.append("Tersensor ").append(p.censoredPercent() == null ? Formatter.DASH : p.censoredPercent() + "%")
-                    .append(" · VST dari default ").append(p.vstDefaultPercent() == null ? Formatter.DASH : p.vstDefaultPercent() + "%");
-            if (p.vstDefaultWarning()) {
-                sb.append("\n⚠ VST dari default di atas 30%");
-            }
-            tv.setText(sb.toString());
-            tv.setPadding(0, 12, 0, 12);
-            binding.containerProfiles.addView(tv);
-        }
+        profileAdapter.submitList(d.profiles() == null ? java.util.Collections.emptyList() : d.profiles());
     }
 
     private void isiRekomendasi(RunDetail d) {
-        binding.containerRecommend.removeAllViews();
-        if (d.recommendations() == null) {
-            return;
-        }
-        for (RunDetail.Recommendation r : d.recommendations()) {
-            TextView tv = new TextView(this);
-            tv.setTextAppearance(android.R.style.TextAppearance_Material_Body1);
-            StringBuilder sb = new StringBuilder();
-            sb.append(r.label() == null ? Formatter.DASH : r.label().label()).append('\n');
-            sb.append("Kebutuhan ").append(Formatter.menitKeJam(
-                    r.needHours() == null ? null : (int) Math.round(r.needHours() * 60))).append(" per hari\n");
-            sb.append("Mekanik per hari ").append(r.mechanicsPerDay()).append(" · per shift ")
-                    .append(r.mechanicsPerShift()).append('\n');
-            sb.append("Kontrak ").append(r.contractMechanicsPerShift()).append(" per shift\n");
-            sb.append(r.gapText() == null ? Formatter.DASH : r.gapText());
-            tv.setText(sb.toString());
-            tv.setTextColor(warnaGap(r.gapColor()));
-            tv.setPadding(0, 12, 0, 12);
-            binding.containerRecommend.addView(tv);
-        }
-    }
-
-    /** Warna dari gap_color API: danger merah, success hijau, selain itu abu-abu. */
-    private int warnaGap(String gapColor) {
-        if ("danger".equals(gapColor)) {
-            return Color.parseColor("#B3261E");
-        }
-        if ("success".equals(gapColor)) {
-            return Color.parseColor("#2E7D32");
-        }
-        return Color.parseColor("#757575");
+        recommendationAdapter.submitList(
+                d.recommendations() == null ? java.util.Collections.emptyList() : d.recommendations());
     }
 
     /** @param tombolCoba true untuk error jaringan atau server. */
