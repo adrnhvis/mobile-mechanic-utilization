@@ -8,6 +8,7 @@ import com.adrnhvis.mechanicutilization.model.response.DashboardMetrics;
 import com.adrnhvis.mechanicutilization.model.response.LoginResponse;
 import com.adrnhvis.mechanicutilization.model.response.Paged;
 import com.adrnhvis.mechanicutilization.model.response.RunDetail;
+import com.adrnhvis.mechanicutilization.model.response.RunResultItem;
 import com.adrnhvis.mechanicutilization.model.response.RunSummary;
 import com.adrnhvis.mechanicutilization.model.response.Wrapped;
 import com.google.gson.Gson;
@@ -133,6 +134,38 @@ public class ModelDeserializationTest {
         assertEquals("Data kurang", d.run().error().message());
         assertNull(d.run().selectedK());
         assertTrue(d.profiles().isEmpty());
+    }
+
+    @Test
+    public void hasil_run_berhalaman_memetakan_titik_harian() {
+        // Sampel nyata GET /clustering-runs/6/results?page=1 (id 59).
+        String json = "{\"data\":[{\"id\":59,\"period_key\":\"2026-09-01\","
+                + "\"period_start\":\"2026-09-01\",\"period_end\":\"2026-09-01\","
+                + "\"label\":{\"value\":\"puncak\",\"label\":\"Puncak\"},"
+                + "\"feature_values\":[10,5250,0,1581,4],\"silhouette_sample\":0.1389,"
+                + "\"distance_to_centroid\":2.4482,\"is_censored\":false,\"is_outlier\":false},"
+                + "{\"id\":60,\"period_key\":\"2026-09-02\",\"period_start\":\"2026-09-02\","
+                + "\"period_end\":\"2026-09-02\",\"label\":null,\"feature_values\":[],"
+                + "\"silhouette_sample\":null,\"distance_to_centroid\":null,"
+                + "\"is_censored\":true,\"is_outlier\":false}],"
+                + "\"links\":{},\"meta\":{\"current_page\":1,\"last_page\":2,\"total\":85}}";
+
+        Type tipe = new TypeToken<Paged<RunResultItem>>() {}.getType();
+        Paged<RunResultItem> halaman = gson.fromJson(json, tipe);
+
+        RunResultItem titik = halaman.data().get(0);
+        assertEquals(59, titik.id());
+        assertEquals("2026-09-01", titik.periodKey());
+        assertEquals("puncak", titik.label().value());
+        assertEquals(5, titik.featureValues().size());
+        assertEquals(Double.valueOf(5250.0), titik.featureValues().get(1));
+        assertEquals(Double.valueOf(0.1389), titik.silhouetteSample());
+        assertEquals(false, titik.censored());
+
+        assertNull(halaman.data().get(1).label());
+        assertNull(halaman.data().get(1).silhouetteSample());
+        assertEquals(true, halaman.data().get(1).censored());
+        assertEquals(2, halaman.meta().lastPage());
     }
 
     @Test

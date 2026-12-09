@@ -6,6 +6,7 @@ import com.adrnhvis.mechanicutilization.model.response.DashboardMetrics;
 import com.adrnhvis.mechanicutilization.model.response.LoginResponse;
 import com.adrnhvis.mechanicutilization.model.response.Paged;
 import com.adrnhvis.mechanicutilization.model.response.RunDetail;
+import com.adrnhvis.mechanicutilization.model.response.RunResultItem;
 import com.adrnhvis.mechanicutilization.model.response.RunSummary;
 import com.adrnhvis.mechanicutilization.model.response.SettingsInfo;
 import com.adrnhvis.mechanicutilization.model.response.UserInfo;
@@ -41,6 +42,10 @@ public interface ApiService {
 
     @GET("api/v1/clustering-runs/{id}")
     Call<Wrapped<RunDetail>> run(@Path("id") int id);
+
+    /** Titik per hari beserta label cluster (PRD §4.4); belum ditampilkan, untuk grafik (§10). */
+    @GET("api/v1/clustering-runs/{id}/results")
+    Call<Paged<RunResultItem>> runResults(@Path("id") int id, @Query("page") int page);
 
     @GET("api/v1/anomalies")
     Call<Paged<AnomalyItem>> anomalies(
