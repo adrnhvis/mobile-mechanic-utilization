@@ -38,9 +38,9 @@ public class SilhouetteBarView extends View {
     }
 
     private void init() {
-        paintSumbu.setColor(Color.parseColor("#9E9E9E"));
+        paintSumbu.setColor(warnaTema(com.google.android.material.R.attr.colorOnSurfaceVariant));
         paintSumbu.setStrokeWidth(2f);
-        paintTeks.setColor(Color.parseColor("#424242"));
+        paintTeks.setColor(warnaTema(com.google.android.material.R.attr.colorOnSurface));
         paintTeks.setTextSize(sp(11));
         paintTeks.setTextAlign(Paint.Align.CENTER);
     }
@@ -117,6 +117,13 @@ public class SilhouetteBarView extends View {
 
     private float dp(float nilai) {
         return nilai * getResources().getDisplayMetrics().density;
+    }
+
+    private int warnaTema(int attr) {
+        android.content.res.TypedArray a = getContext().obtainStyledAttributes(new int[]{attr});
+        int warna = a.getColor(0, Color.BLACK);
+        a.recycle();
+        return warna;
     }
 
     private float sp(float nilai) {

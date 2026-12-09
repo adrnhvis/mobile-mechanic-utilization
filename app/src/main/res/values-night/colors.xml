@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Varian mode gelap untuk warna chip status run dan teks gap rekomendasi. -->
+<resources>
+    <color name="chip_run_completed_bg">#1B3A24</color>
+    <color name="chip_run_completed_text">#A5D6A7</color>
+    <color name="chip_run_failed_bg">#3A1F1F</color>
+    <color name="chip_run_failed_text">#EF9A9A</color>
+    <color name="chip_run_neutral_bg">#2C2C2C</color>
+    <color name="chip_run_neutral_text">#BDBDBD</color>
+    <color name="gap_danger">#EF9A9A</color>
+    <color name="gap_success">#A5D6A7</color>
+    <color name="gap_gray">#BDBDBD</color>
+</resources>
